@@ -22,6 +22,7 @@ INSTALL_AUR=1
 INSTALL_OPTIONAL=0
 INSTALL_SYSTEM=1
 INSTALL_WALLPAPERS=1
+AUR_HELPER=""
 
 log()  { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
 info() { printf '    %s\n' "$*"; }
@@ -92,19 +93,30 @@ install_official_packages() {
     sudo pacman -S --needed --noconfirm "${pkgs[@]}"
 }
 
-ensure_yay() {
-    command -v yay >/dev/null 2>&1 && return 0
-    log "yay is not installed — bootstrapping yay-bin"
-    if (( DRY_RUN )); then
-        info "[dry-run] install base-devel/git and build yay-bin from AUR"
+ensure_aur_helper() {
+    if command -v paru >/dev/null 2>&1; then
+        AUR_HELPER="paru"
         return 0
     fi
+    if command -v yay >/dev/null 2>&1; then
+        AUR_HELPER="yay"
+        return 0
+    fi
+
+    log "No AUR helper found — bootstrapping yay-bin"
+    if (( DRY_RUN )); then
+        info "[dry-run] install base-devel/git and build yay-bin from AUR"
+        AUR_HELPER="yay"
+        return 0
+    fi
+
     sudo pacman -S --needed --noconfirm base-devel git
     local tmp
     tmp="$(mktemp -d /tmp/yay-build.XXXXXX)"
     git clone --depth=1 https://aur.archlinux.org/yay-bin.git "${tmp}/yay-bin"
     ( cd "${tmp}/yay-bin" && makepkg -si --noconfirm )
     rm -rf "${tmp}"
+    AUR_HELPER="yay"
 }
 
 install_aur_packages() {
@@ -113,13 +125,13 @@ install_aur_packages() {
     mapfile -t pkgs < <(read_list "$file")
     (( ${#pkgs[@]} )) || return 0
 
-    ensure_yay
-    log "Installing ${#pkgs[@]} AUR packages from $(basename "$file")"
+    ensure_aur_helper
+    log "Installing ${#pkgs[@]} AUR packages from $(basename "$file") with ${AUR_HELPER}"
     if (( DRY_RUN )); then
-        printf '    [dry-run] yay -S --needed --noconfirm %s\n' "${pkgs[*]}"
+        printf '    [dry-run] %s -S --needed --noconfirm %s\n' "${AUR_HELPER}" "${pkgs[*]}"
         return 0
     fi
-    yay -S --needed --noconfirm --sudoloop "${pkgs[@]}"
+    "${AUR_HELPER}" -S --needed --noconfirm "${pkgs[@]}"
 }
 
 install_dotfiles() {

@@ -1,7 +1,12 @@
-# Official Arch/EndeavourOS packages required by this configuration.
-# Installer: sudo pacman -S --needed --noconfirm
+# Minimal package set required for the desktop configuration.
+#
+# This list is intentionally small. Applications, extra fonts, gaming tools
+# and desktop applets live in optional.txt and can be installed later with:
+#   ./install.sh --optional
+#
+# Tested on Arch Linux, EndeavourOS and CachyOS (cachyos-extra-znver4).
 
-# Base tools used by the installer and helper scripts
+# Installer / helper-script dependencies
 base-devel
 git
 rsync
@@ -17,7 +22,7 @@ dconf
 libnotify
 gnome-keyring
 
-# Wayland sessions
+# Wayland sessions and session integration
 hyprland
 umbriel
 hypridle
@@ -34,79 +39,58 @@ qt6ct
 qt6-multimedia
 qt6-virtualkeyboard
 polkit-gnome
+
+# Pin virtual providers so CachyOS/Arch does not ask which repo to use.
+# libliftoff is required by wlroots/Hyprland; qt6-multimedia-ffmpeg provides
+# the Qt6 multimedia backend.
 libliftoff
 qt6-multimedia-ffmpeg
-totem-pl-parser
-libnautilus-extension
 
-# Shell and terminal
+# Shell, terminal and bar utilities
 fish
 kitty
 fastfetch
 btop
-micro
-zoxide
-
-# Bars, panels, launchers
 waybar
 swaync
 rofi
 wlogout
-nwg-displays
-nwg-look
 
-# Theme / wallpaper engine
+# Theme, wallpaper and icon engine
 matugen
 awww
 adw-gtk-theme
 papirus-icon-theme
 gnome-themes-extra
 
-# Fonts
+# Fonts actually referenced by the configuration
 inter-font
 otf-fira-sans
 ttf-firacode-nerd
-ttf-jetbrains-mono-nerd
 ttf-nerd-fonts-symbols
-ttf-material-symbols-variable
 noto-fonts
 noto-fonts-emoji
-noto-fonts-cjk
-noto-fonts-extra
-ttf-dejavu
-ttf-liberation
-ttf-opensans
-ttf-bitstream-vera
-otf-font-awesome
-woff2-font-awesome
 
-# Audio
+# PipeWire audio stack
 pipewire
 pipewire-pulse
 pipewire-alsa
 pipewire-jack
 wireplumber
 alsa-utils
-pavucontrol
-wiremix
 playerctl
 
-# Brightness / power
+# Brightness, battery and power profiles
 brightnessctl
 power-profiles-daemon
 upower
 
-# Network / Bluetooth / firewall
+# Network and Bluetooth (nmcli / bluetoothctl are used by the panel)
 networkmanager
-network-manager-applet
-nm-connection-editor
 bluez
 bluez-utils
-blueman
-firewall-applet
-firewalld
 
-# Clipboard / screenshots / OCR
+# Clipboard, screenshots and OCR used by keybinds/buttons
 wl-clipboard
 cliphist
 grim
@@ -124,18 +108,3 @@ fcitx5-qt
 # XDG helpers
 xdg-user-dirs
 xdg-utils
-udiskie
-
-# Desktop applications referenced by keybinds
-firefox
-nautilus
-zed
-discord
-telegram-desktop
-
-# Gaming tools
-gamemode
-gamescope
-mangohud
-lib32-mangohud
-goverlay

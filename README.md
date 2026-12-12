@@ -44,6 +44,23 @@ SwayNC exposes four modes:
 * For the power buttons: TUXEDO Control Center + a supported laptop.
 * For the Umbriel session: the `umbriel` package from the Arch repositories.
 
+### CachyOS notes
+
+The installer is CachyOS-aware:
+
+* it uses `paru` when available, otherwise `yay`, and bootstraps `yay-bin` only
+  if neither helper exists;
+* virtual providers (`libliftoff`, `qt6-multimedia-backend`) are pinned
+  explicitly, so pacman does not ask which repository
+  (`cachyos-extra-znver4` vs `extra`) to use;
+* a standalone `jack2`/`jack` package is replaced with `pipewire-jack` before
+  the transaction, avoiding the `jack` conflict;
+* the default package list is intentionally minimal, so CachyOS kernels,
+  drivers, schedulers and gaming stacks are not touched.
+
+When pacman still asks about an optional provider, choose the
+`cachyos-extra-znver4` entry (usually `1`).
+
 The installer assumes the same username (`$HOME` layout is used everywhere) and
 the same laptop display names (`eDP-1` / `eDP-2`). Adjust those two files after
 installation if your hardware differs:
@@ -59,10 +76,16 @@ cd ~/dotfiles
 ./install.sh
 ```
 
+The default installation is deliberately lean: it installs only what the
+compositor, bar, panels, scripts and theme engine need. Applications, extra
+fonts, gaming tools and tray applets are listed in `packages/optional.txt` and
+are **not** installed unless you pass `--optional`.
+
 The script will:
 
 1. Install official packages from `packages/official.txt`.
-2. Install AUR packages from `packages/aur.txt` (bootstraps `yay-bin` if needed).
+2. Install AUR packages from `packages/aur.txt` using `paru`/`yay`
+   (bootstraps `yay-bin` if needed).
 3. Back up replaced files to `~/.dotfiles-backup/<timestamp>/home`.
 4. Copy `home/` into `$HOME`.
 5. Install the SDDM theme/config and the TCC profile list (with `sudo`).

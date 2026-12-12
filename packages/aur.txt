@@ -1,13 +1,12 @@
-# AUR packages required for the full desktop setup.
-# Installer: yay -S --needed --noconfirm
+# AUR packages required by the base desktop setup.
+# Installed with paru or yay (the installer bootstraps yay-bin if neither
+# helper exists).
 
-# TUXEDO Control Center and the custom "Cool" power profile
+# TUXEDO Control Center (power-profile buttons and custom Cool profile).
+# Skip this line on non-TUXEDO/Mechrevo hardware if you do not need it.
 tuxedo-control-center
 
-# Terminal binary clock
-peaclock
-
-# Cursors and icons
+# Cursors and icon theme referenced by hyprland.lua and dconf
 bibata-cursor-theme-bin
 catppuccin-cursors-mocha
 kora-icon-theme
