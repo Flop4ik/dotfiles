@@ -12,7 +12,6 @@ git
 rsync
 unzip
 curl
-wget
 jq
 python
 python-pillow
