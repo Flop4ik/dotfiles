@@ -1,0 +1,365 @@
+# Umbriel configuration converted from the Hyprland setup in hypr/hyprland.lua
+#
+# Material 3 palette (from hypr/colors.lua, matugen-generated):
+#   primary            = #ffb3ae
+#   secondary          = #e7bdb9
+#   tertiary           = #e2c28c
+#   surface            = #1a1111
+#   surface_container  = #271d1d
+#   on_surface         = #f1dedd
+#   outline            = #a08c8b
+#   outline_variant    = #534342
+#   error              = #ffb4ab
+
+# ==============================================================================
+# General
+
+[general]
+# X11-игры/приложения видят физическое разрешение (2560x1600) при масштабе 1.35.
+xwayland_native_resolution = true
+autostart = [
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+  "~/.config/umbriel/scripts/set-wallpaper.sh --init",
+  "waybar",
+  "swaync",
+  "~/.config/umbriel/scripts/tcc-profile.sh sync",
+  "hypridle",
+  "fcitx5 -d",
+  "~/.config/umbriel/scripts/power-refresh.sh --watch",
+  "wl-paste --type text --watch cliphist store",
+  "wl-paste --type image --watch cliphist store",
+]
+
+# Environment variables from the Hyprland config have no direct equivalent in
+# config.toml; export them from your session wrapper or compositor entry:
+#   XCURSOR_SIZE=24
+#   XCURSOR_THEME=matugen-cursors
+#   HYPRCURSOR_SIZE=24
+#   XDG_CURRENT_DESKTOP=Hyprland
+#   XDG_SESSION_TYPE=wayland
+#   XDG_SESSION_DESKTOP=Hyprland
+#   QT_QPA_PLATFORM=wayland;xcb
+#   QT_QPA_PLATFORMTHEME=qt6ct
+#   QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough
+#   ELECTRON_OZONE_PLATFORM_HINT=auto
+#   QT_IM_MODULE=fcitx
+#   XMODIFIERS=@im=fcitx
+#   AQ_DRM_DEVICES=/dev/dri/by-path/pci-0000:66:00.0-card   # only if that card exists
+
+# ==============================================================================
+# Outputs
+# Hyprland used "auto" position/scale for every monitor; position [0, 0] and
+# scale 1 are the static equivalents. Adjust with `umbriel outputs`.
+
+[output.eDP-1]
+mode = "2560x1600@300"
+position = [0, 0]
+scale = 1.35
+# Keep 5 workspaces alive per output; more appear as you switch to them.
+min_workspaces = 5
+# Lay workspaces out left-to-right instead of top-to-bottom.
+workspace_axis = "horizontal"
+
+[output.eDP-2]
+mode = "2560x1600@300"
+position = [0, 0]
+scale = 1.35
+min_workspaces = 5
+workspace_axis = "horizontal"
+
+# ==============================================================================
+# Appearance
+# Hyprland: border_size 2, rounding 18, dim_inactive 0.08.
+# Shadow: range 24, render_power 3, color 0x5512080d.
+# Blur: size 7, passes 3, vibrancy 0.26, brightness 0.94, contrast 1.06.
+# Umbriel has no border gradient; the border is a single color per state.
+
+[appearance]
+border_width = 2
+corner_radius = 22
+
+[appearance.shadow]
+enabled = true
+offset_x = 2
+offset_y = 2
+softness = 24
+
+[appearance.blur]
+radius = 7
+passes = 3
+brightness = 0.94
+contrast = 1.06
+# Hyprland vibrancy 0.26 ~ extra saturation.
+saturation = 1.26
+optimized = true
+
+# Material 3 colors for Umbriel's own surfaces (borders are set per window rule
+# below). Hyprland shadow color 0x5512080d -> #12080d55.
+[colors]
+background = "#1a1111ff"
+shadow = "#12080d55"
+accent_primary = "#ffb3aeff"
+accent_secondary = "#e7bdb9ff"
+error = "#ffb4abff"
+text_primary = "#f1deddff"
+text_muted = "#a08c8bff"
+
+[colors.border]
+focused = "#ffb3aeff"
+unfocused = "#53434266"
+outer = "#271d1dff"
+
+# ==============================================================================
+# Input
+
+[input.keyboard]
+# Hyprland: kb_layout = "us,ru", kb_options = "grp:alt_shift_toggle".
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+numlock_toggle = true
+
+[input.cursor]
+# Recoloured from Catppuccin by matugen-cursor.sh after every wallpaper change.
+theme = "matugen-cursors"
+size = 24
+
+[input.focus]
+# Hyprland follow_mouse = 1 (focus follows the pointer on interaction).
+follows_mouse = "sloppy"
+
+[input.touchpad]
+# Hyprland: natural_scroll = true, tap_to_click = true, sensitivity = 0.
+natural_scroll = true
+tap = true
+sensitivity = 0.0
+
+# Hyprland gestures: 3 fingers horizontal -> switch workspace.
+# Umbriel gestures only support none/workspaces/overview/overview_spread and
+# have no modifier variants, so SUPER + 3-finger move and SUPER + 4-finger
+# resize cannot be reproduced. The closest useful set:
+[input.touchpad.gestures.three_finger]
+left = "workspaces"
+right = "workspaces"
+up = "none"
+down = "none"
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "none"
+right = "none"
+
+# ==============================================================================
+# Keybinds
+# Mod = SUPER (Hyprland mainMod). Defining [keybinds] replaces the built-in
+# bind set, so the defaults that are still wanted are listed explicitly.
+
+[keybinds]
+
+# Applications and session
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+D" = { action = "spawn discord", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
+"Mod+S" = { action = "spawn spotify", repeat = false }
+"Mod+Z" = { action = "spawn zeditor", repeat = false }
+"Mod+A" = { action = "spawn rofi -show drun -theme ~/.config/rofi/launcher.rasi -hover-select -cycle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+W" = { action = "window-toggle-floating", repeat = false }
+
+# Menus and shells
+"Mod+Shift+W" = { action = "spawn ~/.config/umbriel/scripts/wallpaper-menu.sh", repeat = false }
+"Mod+N" = { action = "spawn swaync-client -t -sw", repeat = false }
+"Mod+M" = { action = "spawn ~/.config/umbriel/scripts/mediaplayer-menu.sh", repeat = false }
+"Mod+Escape" = { action = "spawn ~/.config/umbriel/scripts/power-menu.sh", repeat = false }
+"Mod+L" = { action = "spawn sh -c 'pidof hyprlock || hyprlock'", repeat = false }
+"Mod+Shift+V" = { action = "spawn sh -c 'cliphist list | rofi -dmenu -i -p Clipboard -theme ~/.config/rofi/menu.rasi | cliphist decode | wl-copy'", repeat = false }
+
+# Screenshots
+"Print" = { action = "spawn ~/.config/umbriel/scripts/screenshot.sh area", repeat = false }
+"Mod+Print" = { action = "spawn ~/.config/umbriel/scripts/screenshot.sh screen", repeat = false }
+"Mod+Shift+S" = { action = "spawn ~/.config/umbriel/scripts/screenshot.sh area", repeat = false }
+
+# Window state and layout
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+J" = "layout-toggle-split" # Needs layout.mode = "dwindle".
+"Mod+Space" = { action = "spawn ~/.config/umbriel/scripts/fcitx5-toggle.sh", repeat = false }
+
+# Focus navigation
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+
+# Move focused window
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+
+# Workspaces 1-10 (Hyprland maps key 0 to workspace 10)
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+0" = "workspace-switch --index 10"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+0" = "window-move-to-workspace --index 10"
+
+# Scratchpads (see [[scratchpad]] below)
+"Mod+grave" = { action = "scratchpad-toggle kitty-dropdown", repeat = false }
+"Mod+Shift+grave" = { action = "scratchpad-toggle kitty-btop", repeat = false }
+
+# Scratchpad workspace defaults (kept from the example bind set)
+#"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+#"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+#"Mod+Tab" = "scratchpad-focus-next"
+
+"Mod+Shift+Space" = "window-move-to-scratchpad kitty-dropdown"
+"Mod+Ctrl+Space" = "window-restore-from-scratchpad kitty-dropdown"
+"Mod+Tab" = "overview-toggle"
+
+# Copilot key reports a plain left Super (Super_L), so bind a tap of Super.
+"Mod" = "overview-toggle spread"
+
+# Hardware audio, brightness & media keys (same commands as the Hyprland config)
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl -e4 -n2 set 5%+", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl -e4 -n2 set 5%-", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+
+# Not mapped (no equivalent action in the reference config):
+#   Mod+mouse:272 / Mod+mouse:273   (window drag / resize; Umbriel drags from
+#                                     the title bar and frame instead)
+#   SUPER + 3-finger / 4-finger gestures (move / resize windows)
+#   Hyprland `suppress_event = max`, `no_focus`, `keep_aspect_ratio`
+#   Hyprland `gaps_out = 10`, dwindle `smart_split`, `special_scale_factor`
+#   HYPRLAND curves: Umbriel uses its own animation curves.
+
+# Mouse wheel on the bar switches workspaces (was Mod+mouse_down/up).
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+
+# ==============================================================================
+# Layout
+# Hyprland: layout = "dwindle", gaps_in = 5, gaps_out = 10.
+
+[layout]
+mode = "dwindle"
+gap = 5
+
+# Hyprland dwindle.preserve_split.
+[layout.dwindle]
+preserve_split = true
+
+# Hyprland master.new_status = "master" (only used if you switch to master).
+[layout.master]
+new_becomes_master = true
+
+# ==============================================================================
+# Window rules
+
+# Material 3 border colors (Hyprland used a 3-color gradient on the active
+# border; Umbriel takes a single color per state).
+[[window_rule]]
+match.app_id = ".*"
+border_color_focused = "#ffb3aeff"
+border_color_unfocused = "#53434266"
+
+# Blur what is behind windows (Hyprland decoration.blur). Inactive windows stay
+# opaque and are only dimmed via animation.dim_unfocused below — no opacity.
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^(pavucontrol|org\\.pulseaudio\\.pavucontrol|blueman-manager|nm-connection-editor|nwg-displays|yad|zenity|xdg-desktop-portal-gtk|org\\.gnome\\.Calculator|qalculate-gtk|galculator|file-roller|org\\.gnome\\.FileRoller|com\\.github\\.tchx84\\.Flatseal|imv|org\\.gnome\\.Loupe|polkit-gnome-authentication-agent-1)$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.title = "^(Open File|Save File|Save As|Choose Files|Select Folder|Open Folder|Confirm to replace files|Открытие файла|Сохранение файла|Выбор файлов|Выбор папки|Выберите файл)$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^(kitty-dropdown|kitty-btop)$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_pinned = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Not mapped (no equivalent in the reference config):
+#   suppress_event = "maximize"          (suppress-maximize-events rule)
+#   no_focus for empty-title XWayland windows (fix-xwayland-drags rule)
+#   keep_aspect_ratio on the PiP rule
+
+# ==============================================================================
+# Layer rules
+# Hyprland blurred these layers with ignore_alpha = 0.2.
+
+[[layer_rule]]
+match.namespace = "^(waybar|swaync-control-center|swaync-notification-window|gtk-layer-shell|logout_dialog)$"
+blur = true
+blur_ignore_alpha = 0.2
+blur_popups = true
+
+# ==============================================================================
+# Scratchpads
+# Replaces scripts/scratchpad.sh: the scratchpad launches its app when
+# toggled while empty.
+
+[[scratchpad]]
+name = "kitty-dropdown"
+spawn_when_empty = "kitty --class kitty-dropdown -o remember_window_size=no -o initial_window_width=1050 -o initial_window_height=650"
+
+[[scratchpad]]
+name = "kitty-btop"
+spawn_when_empty = "kitty --class kitty-btop -o remember_window_size=no -o initial_window_width=1200 -o initial_window_height=760 -e btop"
+
+# ==============================================================================
+# Overview
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+# ==============================================================================
+# Animation
+# Hyprland's spring/bezier curves have no direct equivalent; Umbriel's built-in
+# curves are used. Hyprland dim_inactive = 0.08 maps to dim_unfocused.
+# windowsIn/Out used `popin 84%/86%`, mapped to the popin style below.
+
+[animation.dim_unfocused]
+dim = 0.08
+
+[animation.windows_in]
+style = "popin"
+scale = 0.84
+
+[animation.windows_out]
+style = "popin"
+scale = 0.86

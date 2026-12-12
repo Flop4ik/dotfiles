@@ -1,0 +1,137 @@
+# Official Arch/EndeavourOS packages required by this configuration.
+# Installer: sudo pacman -S --needed --noconfirm
+
+# Base tools used by the installer and helper scripts
+base-devel
+git
+rsync
+unzip
+curl
+wget
+jq
+python
+python-pillow
+imagemagick
+librsvg
+dconf
+libnotify
+gnome-keyring
+
+# Wayland sessions
+hyprland
+umbriel
+hypridle
+hyprlock
+hyprsunset
+hyprpicker
+hyprshutdown
+hyprcursor
+xdg-desktop-portal-hyprland
+sddm
+qt5-wayland
+qt6-wayland
+qt6ct
+qt6-multimedia
+qt6-virtualkeyboard
+polkit-gnome
+
+# Shell and terminal
+fish
+kitty
+fastfetch
+btop
+micro
+zoxide
+
+# Bars, panels, launchers
+waybar
+swaync
+rofi
+wlogout
+nwg-displays
+nwg-look
+
+# Theme / wallpaper engine
+matugen
+awww
+adw-gtk-theme
+papirus-icon-theme
+gnome-themes-extra
+
+# Fonts
+inter-font
+otf-fira-sans
+ttf-firacode-nerd
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+ttf-material-symbols-variable
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+noto-fonts-extra
+ttf-dejavu
+ttf-liberation
+ttf-opensans
+ttf-bitstream-vera
+otf-font-awesome
+woff2-font-awesome
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+alsa-utils
+pavucontrol
+wiremix
+playerctl
+
+# Brightness / power
+brightnessctl
+power-profiles-daemon
+upower
+
+# Network / Bluetooth / firewall
+networkmanager
+network-manager-applet
+nm-connection-editor
+bluez
+bluez-utils
+blueman
+firewall-applet
+firewalld
+
+# Clipboard / screenshots / OCR
+wl-clipboard
+cliphist
+grim
+slurp
+tesseract
+tesseract-data-eng
+tesseract-data-rus
+
+# Input method
+fcitx5
+fcitx5-chinese-addons
+fcitx5-gtk
+fcitx5-qt
+
+# XDG helpers
+xdg-user-dirs
+xdg-utils
+udiskie
+
+# Desktop applications referenced by keybinds
+firefox
+nautilus
+zed
+discord
+telegram-desktop
+
+# Gaming tools
+gamemode
+gamescope
+mangohud
+lib32-mangohud
+goverlay

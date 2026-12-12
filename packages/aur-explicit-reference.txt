@@ -1,0 +1,12 @@
+bibata-cursor-theme-bin
+github-desktop-bin
+happ-desktop-bin
+mechrevo-drivers-dkms
+millennium-bin
+peaclock
+python-gevent-eventemitter
+spicetify-cli
+spicetify-marketplace-bin
+spotify
+tuxedo-control-center
+zapret2

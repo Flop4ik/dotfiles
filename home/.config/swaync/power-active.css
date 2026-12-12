@@ -1,0 +1,6 @@
+.widget-buttons-grid.power > flowbox > flowboxchild:nth-child(1) > button,
+.widget-buttons-grid.power > flowbox > flowboxchild:nth-child(1) > button:hover {
+    background: @m3-primary;
+    color: @m3-on-primary;
+    font-weight: 700;
+}

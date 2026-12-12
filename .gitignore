@@ -1,0 +1,7 @@
+# Local backups and editor/OS cruft
+.dotfiles-backup/
+*.bak
+*.bak.*
+*.swp
+*~
+.DS_Store

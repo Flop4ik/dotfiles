@@ -1,0 +1,280 @@
+@import "colors.css";
+@import "power-active.css";
+
+* {
+    font-family: "Inter", "FiraCode Nerd Font", sans-serif;
+    font-size: 13px;
+}
+
+notificationwindow,
+blankwindow {
+    background: transparent;
+}
+
+.control-center {
+    background: @m3-surface;
+    border: 1px solid @m3-outline-variant;
+    border-radius: 28px;
+    padding: 14px;
+    color: @m3-on-surface;
+}
+
+/* Header */
+.widget-title {
+    margin: 4px 4px 10px 4px;
+}
+
+.widget-title > label {
+    font-size: 19px;
+    font-weight: 700;
+    color: @m3-on-surface;
+}
+
+.widget-title > button {
+    background: @m3-secondary-container;
+    color: @m3-on-secondary-container;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 600;
+    transition: all 220ms cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+
+.widget-title > button:hover {
+    background: @m3-primary-container;
+    color: @m3-on-primary-container;
+}
+
+/* Do Not Disturb pill */
+.widget-dnd {
+    background: @m3-surface-container;
+    border-radius: 18px;
+    padding: 10px 14px;
+    margin: 0 0 8px 0;
+    color: @m3-on-surface;
+    font-weight: 600;
+}
+
+.widget-dnd > switch {
+    background: @m3-surface-container-highest;
+    border-radius: 999px;
+}
+
+.widget-dnd > switch:checked {
+    background: @m3-primary;
+}
+
+.widget-dnd > switch slider {
+    background: @m3-on-surface;
+    border-radius: 999px;
+}
+
+/* MPRIS Mediaplayer Card */
+.widget-mpris {
+    background: @m3-surface-container;
+    border-radius: 20px;
+    padding: 10px;
+    margin: 0 0 8px 0;
+    color: @m3-on-surface;
+}
+
+.widget-mpris-player {
+    background: @m3-primary-container;
+    color: @m3-on-primary-container;
+    border-radius: 16px;
+    padding: 10px;
+}
+
+.widget-mpris-album-art {
+    border-radius: 14px;
+}
+
+.widget-mpris-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: @m3-on-primary-container;
+}
+
+.widget-mpris-subtitle {
+    font-size: 12px;
+    color: @m3-on-primary-container;
+}
+
+.widget-mpris-player button {
+    background: @m3-surface-container-high;
+    color: @m3-on-surface;
+    border-radius: 999px;
+    padding: 5px 11px;
+    margin: 2px;
+    transition: all 200ms cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+
+.widget-mpris-player button:hover {
+    background: @m3-primary;
+    color: @m3-on-primary;
+}
+
+/* MD3 Sliders */
+.widget-volume,
+.widget-backlight {
+    background: @m3-surface-container;
+    border-radius: 18px;
+    padding: 8px 14px;
+    margin: 3px 0;
+    color: @m3-on-surface;
+}
+
+.widget-volume trough,
+.widget-backlight trough {
+    background: @m3-surface-container-highest;
+    border-radius: 999px;
+    min-height: 10px;
+}
+
+.widget-volume highlight,
+.widget-backlight highlight {
+    background: @m3-primary;
+    border-radius: 999px;
+}
+
+/* Quick Action Tiles */
+.widget-buttons-grid {
+    background: @m3-surface-container;
+    border-radius: 20px;
+    padding: 8px;
+    margin: 6px 0 10px 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: @m3-surface-container-high;
+    color: @m3-on-surface;
+    border-radius: 16px;
+    padding: 10px 8px;
+    margin: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 220ms cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @m3-surface-container-highest;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background: @m3-primary-container;
+    color: @m3-on-primary-container;
+}
+
+/* Laptop Power Profile Segmented Selector */
+.widget-label.power {
+    margin: 2px 6px 4px 6px;
+}
+
+.widget-label.power > label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: @m3-on-surface-variant;
+}
+
+.widget-buttons-grid.power,
+.widget-buttons-grid.session {
+    background: @m3-surface-container;
+    border-radius: 999px;
+    padding: 5px;
+    margin: 0 0 8px 0;
+}
+
+.widget-buttons-grid.power > flowbox > flowboxchild > button,
+.widget-buttons-grid.session > flowbox > flowboxchild > button {
+    background: transparent;
+    color: @m3-on-surface-variant;
+    border-radius: 999px;
+    padding: 8px 6px;
+    margin: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 220ms cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+
+.widget-buttons-grid.power > flowbox > flowboxchild > button:hover,
+.widget-buttons-grid.session > flowbox > flowboxchild > button:hover {
+    background: @m3-surface-container-highest;
+    color: @m3-on-surface;
+}
+
+.widget-buttons-grid.power > flowbox > flowboxchild > button.toggle:checked {
+    background: @m3-primary;
+    color: @m3-on-primary;
+    font-weight: 700;
+}
+
+/* Notification cards */
+.notification-row {
+    outline: none;
+}
+
+.notification-row .notification-background {
+    padding: 4px 2px;
+}
+
+.notification-row .notification-background .notification {
+    background: @m3-surface-container;
+    border: 1px solid @m3-outline-variant;
+    border-radius: 20px;
+    padding: 8px;
+}
+
+.notification-row .notification-background .notification.critical {
+    border-color: @m3-error;
+}
+
+.notification-default-action,
+.notification-action {
+    background: transparent;
+    color: @m3-on-surface;
+    border-radius: 14px;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    background: @m3-surface-container-high;
+}
+
+.summary {
+    font-weight: 700;
+    font-size: 14px;
+    color: @m3-on-surface;
+}
+
+.body {
+    color: @m3-on-surface-variant;
+}
+
+.time {
+    color: @m3-on-surface-variant;
+    font-size: 11px;
+    margin-right: 28px;
+}
+
+.close-button {
+    background: @m3-surface-container-high;
+    color: @m3-on-surface;
+    border-radius: 999px;
+    min-width: 24px;
+    min-height: 24px;
+    margin: 4px;
+}
+
+.close-button:hover {
+    background: @m3-error-container;
+    color: @m3-on-error-container;
+}
+
+.image {
+    border-radius: 14px;
+    margin: 4px 8px 4px 4px;
+}
+
+.blank-window {
+    background: transparent;
+}

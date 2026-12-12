@@ -1,0 +1,104 @@
+@import "config.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @m3-on-surface;
+}
+
+window {
+    width: 400px;
+    background-color: @m3-surface-container-low;
+    border: 1px solid;
+    border-color: @m3-outline-variant;
+    border-radius: 26px;
+    padding: 18px;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ headerbox, listview ];
+}
+
+headerbox {
+    orientation: horizontal;
+    spacing: 16px;
+    padding: 12px;
+    border-radius: 18px;
+    background-color: @m3-surface-container;
+    border: 1px solid;
+    border-color: @m3-outline-variant;
+    children: [ artbox, message ];
+}
+
+artbox {
+    expand: false;
+    width: 88px;
+    height: 88px;
+    border-radius: 14px;
+    background-color: @m3-surface-container-high;
+    border: 1px solid;
+    border-color: @m3-outline-variant;
+}
+
+message {
+    expand: true;
+    vertical-align: 0.5;
+    background-color: transparent;
+    border: 0px;
+    margin: 0px;
+    padding: 0px;
+}
+
+textbox {
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+    margin: 0px;
+    padding: 0px;
+    text-color: @m3-on-surface;
+    font: "Inter 10";
+    markup: true;
+}
+
+listview {
+    columns: 3;
+    lines: 3;
+    flow: horizontal;
+    spacing: 8px;
+    margin: 0px;
+    padding: 0px;
+    fixed-height: true;
+    fixed-columns: true;
+    scrollbar: false;
+}
+
+element {
+    padding: 12px 8px;
+    border-radius: 16px;
+    background-color: @m3-surface-container;
+    border: 1px solid;
+    border-color: transparent;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @m3-surface-container;
+    text-color: @m3-on-surface;
+    border: 1px solid;
+    border-color: transparent;
+}
+
+element selected.normal {
+    background-color: @m3-primary-container;
+    text-color: @m3-on-primary-container;
+    border: 1px solid;
+    border-color: @m3-primary;
+}
+
+element-text {
+    expand: true;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    margin: 0px;
+    padding: 0px;
+    font: "FiraCode Nerd Font 19";
+}

@@ -1,0 +1,13 @@
+# AUR packages required for the full desktop setup.
+# Installer: yay -S --needed --noconfirm
+
+# TUXEDO Control Center and the custom "Cool" power profile
+tuxedo-control-center
+
+# Terminal binary clock
+peaclock
+
+# Cursors and icons
+bibata-cursor-theme-bin
+catppuccin-cursors-mocha
+kora-icon-theme

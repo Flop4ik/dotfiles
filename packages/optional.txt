@@ -1,0 +1,24 @@
+# Optional packages. Install with: ./install.sh --optional
+# yay is used for both repo and AUR packages.
+
+# Music / customisation
+spotify
+spicetify-cli
+spicetify-marketplace-bin
+
+# Vulkan post-processing
+vkbasalt
+vksumi
+
+# Extra desktop apps from the original machine
+github-desktop-bin
+happ-desktop-bin
+
+# Hardware-specific kernel modules for Mechrevo/TUXEDO laptops
+# Only install this on matching hardware.
+mechrevo-drivers-dkms
+
+# Scheduler / system tuning from the original setup
+scx-scheds
+zram-generator
+reflector

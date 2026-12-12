@@ -1,0 +1,69 @@
+@import url("colors.css");
+
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "Inter", sans-serif;
+}
+
+window {
+    background-color: alpha(@m3-background, 0.55);
+}
+
+button {
+    min-width: 180px;
+    min-height: 150px;
+    margin: 10px;
+    padding: 16px 12px 20px 12px;
+    border: 1px solid @m3-outline-variant;
+    border-radius: 26px;
+    color: @m3-on-surface;
+    background-color: alpha(@m3-surface-container, 0.94);
+    background-repeat: no-repeat;
+    background-position: center 32%;
+    background-size: 46px;
+    font-size: 14px;
+    font-weight: 600;
+    outline-style: none;
+}
+
+button:hover,
+button:focus,
+button:active {
+    color: @m3-on-primary-container;
+    background-color: @m3-primary-container;
+    border-color: @m3-primary;
+}
+
+#shutdown:hover,
+#shutdown:focus,
+#reboot:hover,
+#reboot:focus {
+    color: @m3-on-error-container;
+    background-color: @m3-error-container;
+    border-color: @m3-error;
+}
+
+#lock {
+    background-image: url("../../.cache/wlogout-icons/lock.png");
+}
+
+#hibernate {
+    background-image: url("../../.cache/wlogout-icons/hibernate.png");
+}
+
+#logout {
+    background-image: url("../../.cache/wlogout-icons/logout.png");
+}
+
+#shutdown {
+    background-image: url("../../.cache/wlogout-icons/shutdown.png");
+}
+
+#suspend {
+    background-image: url("../../.cache/wlogout-icons/suspend.png");
+}
+
+#reboot {
+    background-image: url("../../.cache/wlogout-icons/reboot.png");
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 12,
+  "control-center-margin-right": 12,
+  "control-center-margin-left": 0,
+  "control-center-width": 400,
+  "control-center-height": 740,
+  "notification-window-width": 380,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 200,
+  "timeout": 6,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "relative-timestamps": true,
+  "keyboard-shortcuts": true,
+  "notification-grouping": true,
+  "image-visibility": "when-available",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "text-empty": "All caught up",
+  "widgets": [
+    "title",
+    "dnd",
+    "volume",
+    "backlight#amd",
+    "buttons-grid",
+    "buttons-grid#power",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Quick Panel",
+      "clear-all-button": true,
+      "button-text": "Clear all"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "mpris": {
+      "blacklist": [],
+      "autohide": true,
+      "show-album-art": "always",
+      "loop-carousel": false
+    },
+    "volume": {
+      "label": "󰕾"
+    },
+    "buttons-grid": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰤨  Wi-Fi",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && nmcli radio wifi on || nmcli radio wifi off",
+          "update-command": "[ $(nmcli radio wifi) = enabled ] && echo true || echo false"
+        },
+        {
+          "label": "󰂯  BT",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && bluetoothctl power on || bluetoothctl power off",
+          "update-command": "bluetoothctl show | grep -q 'Powered: yes' && echo true || echo false"
+        },
+        {
+          "label": "󰍬  Mic",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1",
+          "update-command": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo false || echo true"
+        },
+        {
+          "label": "󰄀  Shot",
+          "type": "button",
+          "command": "sh -c 'swaync-client -cp && sleep 0.25 && setsid -f \"$HOME/.config/hypr/scripts/screenshot.sh\" area </dev/null >/dev/null 2>&1' </dev/null >/dev/null 2>&1"
+        },
+        {
+          "label": "󰈬  OCR",
+          "type": "button",
+          "command": "sh -c 'swaync-client -cp && sleep 0.25 && setsid -f \"$HOME/.config/hypr/scripts/ocr.sh\" </dev/null >/dev/null 2>&1' </dev/null >/dev/null 2>&1"
+        },
+        {
+          "label": "󰅶  Caffeine",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && $HOME/.config/hypr/scripts/caffeine.sh on || $HOME/.config/hypr/scripts/caffeine.sh off",
+          "update-command": "$HOME/.config/hypr/scripts/caffeine.sh status"
+        },
+        {
+          "label": "󰸉  Walls",
+          "type": "button",
+          "command": "sh -c 'swaync-client -cp && sleep 0.2 && setsid -f \"$HOME/.config/hypr/scripts/wallpaper-menu.sh\" </dev/null >/dev/null 2>&1' </dev/null >/dev/null 2>&1"
+        },
+        {
+          "label": "󰖨  Theme",
+          "type": "button",
+          "command": "$HOME/.config/hypr/scripts/set-wallpaper.sh --toggle-mode"
+        },
+        {
+          "label": "󰌵  Night",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && (pgrep -x hyprsunset >/dev/null || setsid -f hyprsunset -t 4000 </dev/null >/dev/null 2>&1) || pkill -x hyprsunset",
+          "update-command": "pgrep -x hyprsunset >/dev/null && echo true || echo false"
+        }
+      ]
+    },
+    "buttons-grid#power": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰾆  Performance",
+          "type": "button",
+          "command": "$HOME/.config/hypr/scripts/tcc-profile.sh set __default_custom_profile__"
+        },
+        {
+          "label": "󰌪  Default",
+          "type": "button",
+          "command": "$HOME/.config/hypr/scripts/tcc-profile.sh set __legacy_cool_and_breezy__"
+        },
+        {
+          "label": "❄  Cool",
+          "type": "button",
+          "command": "$HOME/.config/hypr/scripts/tcc-profile.sh set __custom_cool_mid__"
+        },
+        {
+          "label": "󰂄  Eco",
+          "type": "button",
+          "command": "$HOME/.config/hypr/scripts/tcc-profile.sh set __legacy_powersave_extreme__"
+        }
+      ]
+    },
+    "notifications": {
+      "vexpand": true
+    },
+    "backlight#amd": {
+      "label": "󰃠",
+      "device": "amdgpu_bl1"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/cat.txt",
+        "color": {
+            "1": "magenta",
+            "2": "light_magenta"
+        },
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 3
+        }
+    },
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys": "magenta",
+            "title": "magenta"
+        }
+    },
+    "modules": [
+        {
+            "type": "command",
+            "key": "✦",
+            "keyColor": "magenta",
+            "text": "h=$(date +%H); if [ $h -ge 5 ] && [ $h -lt 12 ]; then g='早上好'; elif [ $h -ge 12 ] && [ $h -lt 18 ]; then g='下午好'; else g='晚上好'; fi; printf '%s, %s' \"$g\" \"$USER\""
+        },
+        "separator",
+        {
+            "type": "os",
+            "key": "󰣇  OS",
+            "format": "{2}"
+        },
+        {
+            "type": "kernel",
+            "key": "󰒋  Kernel",
+            "format": "{2}"
+        },
+        {
+            "type": "wm",
+            "key": "  WM"
+        },
+        {
+            "type": "shell",
+            "key": "  Shell",
+            "format": "{1} {4}"
+        },
+        {
+            "type": "terminal",
+            "key": "  Term"
+        },
+        {
+            "type": "uptime",
+            "key": "󰅐  Uptime"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle"
+        }
+    ]
+}

@@ -1,0 +1,82 @@
+@import "config.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @m3-on-surface;
+}
+
+window {
+    width: 600px;
+    background-color: @m3-surface-container-low;
+    border: 1px solid;
+    border-color: @m3-outline-variant;
+    border-radius: 28px;
+    padding: 20px;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @m3-surface-container-high;
+    border-radius: 999px;
+    padding: 12px 18px;
+    spacing: 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: @m3-primary-container;
+    text-color: @m3-on-primary-container;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font: "Inter SemiBold 10";
+}
+
+entry {
+    vertical-align: 0.5;
+    placeholder: "Search apps…";
+    placeholder-color: @m3-on-surface-variant;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+    spacing: 4px;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px 14px;
+    spacing: 14px;
+    border-radius: 18px;
+    border: 1px solid;
+    border-color: transparent;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @m3-on-surface;
+    border-color: transparent;
+}
+
+element selected.normal {
+    background-color: @m3-primary-container;
+    text-color: @m3-on-primary-container;
+    border: 1px solid;
+    border-color: @m3-primary;
+}
+
+element-icon {
+    size: 30px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    font: "Inter Medium 11";
+}

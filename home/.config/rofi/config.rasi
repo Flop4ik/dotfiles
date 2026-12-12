@@ -1,0 +1,17 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "Inter 11";
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    drun-use-desktop-cache: false;
+    display-drun: "󰀻  Apps";
+    display-run: "󰆍  Run";
+    display-window: "󱂬  Windows";
+    wayland-layer: "overlay";
+    disable-history: false;
+    hide-scrollbar: true;
+}
+
+@import "colors.rasi"

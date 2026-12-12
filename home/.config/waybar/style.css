@@ -1,0 +1,201 @@
+@import "colors.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Inter", "FiraCode Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+}
+
+/* The bar itself stays transparent; the visual language is in the pills. */
+window#waybar {
+    background-color: @surface_container_alpha;
+    color: @on_surface;
+}
+
+tooltip {
+    background-color: @surface_container_high;
+    color: @on_surface;
+    border: 1px solid @outline_variant_alpha;
+    border-radius: 16px;
+    padding: 8px 12px;
+}
+
+/* Minimal Material 3 pills, all using the matugen palette. */
+#custom-launcher,
+#clock,
+#language,
+#custom-language,
+#custom-fcitx5,
+#mpris,
+#tray,
+#network,
+#pulseaudio,
+#battery,
+#memory,
+#custom-notification,
+#custom-power {
+    background-color: @surface;
+    color: @on_surface;
+    border-radius: 999px;
+    margin: 6px 4px;
+    padding: 0 12px;
+    min-height: 30px;
+    transition: background-color 0.22s cubic-bezier(0.05, 0.7, 0.1, 1.0),
+                color 0.18s cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+
+#custom-launcher {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+#clock {
+    font-weight: 600;
+    padding: 0 14px;
+}
+
+#language,
+#custom-language {
+    font-weight: 700;
+}
+
+#custom-language.ru {
+    color: @primary;
+}
+
+#custom-fcitx5 {
+    color: @on_surface_variant;
+    font-weight: 700;
+}
+
+#custom-fcitx5.active {
+    color: @primary;
+}
+
+#mpris {
+    font-weight: 600;
+}
+
+#mpris.paused {
+    color: @on_surface_variant;
+}
+
+#tray {
+    padding: 0 10px;
+}
+
+#network,
+#pulseaudio,
+#battery,
+#memory,
+#custom-notification,
+#custom-power {
+    padding: 0 12px;
+}
+
+#custom-launcher:hover,
+#clock:hover,
+#language:hover,
+#custom-language:hover,
+#custom-fcitx5:hover,
+#tray:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#memory:hover,
+#custom-notification:hover,
+#custom-power:hover {
+    background-color: @surface_container_high;
+}
+
+/* One quiet capsule in the center; the active workspace is the only bright pill. */
+#workspaces {
+    background-color: @surface;
+    border-radius: 999px;
+    margin: 6px 4px;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: @on_surface_variant;
+    border-radius: 999px;
+    margin: 4px 1px;
+    padding: 0 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+
+#workspaces button:hover {
+    background-color: @surface_container_high;
+    color: @on_surface;
+    padding: 0 12px;
+}
+
+#workspaces button.active {
+    background-color: @primary;
+    color: @on_primary;
+    padding: 0 20px;
+    font-weight: 800;
+}
+
+#workspaces button.active:hover {
+    background-color: @primary;
+    color: @on_primary;
+    padding: 0 20px;
+}
+
+#workspaces button.urgent {
+    color: @error;
+    font-weight: 800;
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @error;
+    font-weight: 700;
+}
+
+#pulseaudio.muted {
+    color: @on_surface_variant;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @primary;
+    font-weight: 700;
+}
+
+#battery.warning {
+    color: @tertiary;
+    font-weight: 700;
+}
+
+#battery.critical {
+    color: @error;
+    font-weight: 800;
+}
+
+#custom-notification.notification {
+    background-color: @primary;
+    color: @on_primary;
+    font-weight: 700;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none {
+    color: @primary;
+}
+
+#custom-power {
+    color: @on_surface_variant;
+}
+
+#custom-power:hover {
+    background-color: @error_container;
+    color: @on_error_container;
+}
