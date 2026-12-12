@@ -34,6 +34,10 @@ qt6ct
 qt6-multimedia
 qt6-virtualkeyboard
 polkit-gnome
+libliftoff
+qt6-multimedia-ffmpeg
+totem-pl-parser
+libnautilus-extension
 
 # Shell and terminal
 fish

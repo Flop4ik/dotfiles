@@ -73,6 +73,17 @@ install_official_packages() {
     mapfile -t pkgs < <(read_list "${REPO_DIR}/packages/official.txt")
     (( ${#pkgs[@]} )) || return 0
 
+    # This setup uses the PipeWire JACK implementation. If a standalone JACK
+    # server is installed, pacman asks about the conflict and defaults to "No",
+    # which aborts the transaction. Replace it before installing.
+    local conflict
+    for conflict in jack2 jack; do
+        if pacman -Qq | grep -Fxq "${conflict}"; then
+            log "Replacing ${conflict} with pipewire-jack"
+            run_root pacman -Rdd --noconfirm "${conflict}"
+        fi
+    done
+
     log "Installing ${#pkgs[@]} official packages"
     if (( DRY_RUN )); then
         printf '    [dry-run] sudo pacman -S --needed --noconfirm %s\n' "${pkgs[*]}"
